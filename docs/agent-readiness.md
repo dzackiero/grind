@@ -29,13 +29,13 @@ Everything below falls under one of these.
 | Migrations on deploy                                           | ✅     | `migrate` job, gated on the `production` environment       |
 | Dependency updates                                             | ✅     | Dependabot, weekly, grouped                                |
 | Smoke scripts                                                  | ✅     | `smoke`, `mcp:smoke`, `intervals:check`                    |
-| Plans and specs in repo                                        | ✅     | `docs/superpowers/plans/`                                  |
-| Agent instruction file (`AGENTS.md` / `CLAUDE.md`)             | ✅     | Root plus nested in `src/server/mcp` and `src/server/email` |
-| Shared agent settings (`.claude/settings.json`, hooks, skills) | ⚠️     | Allowlist and deny rules; no hooks or skills yet           |
+| Plans and specs in repo                                        | ✅     | `docs/plans/`                                              |
+| Agent instruction file (`AGENTS.md` / `CLAUDE.md`)             | ✅     | Root, one per workspace package, nested in `mcp` and `email`; checked by `scripts/check-agents-md.mjs` |
+| Shared agent settings (`.claude/settings.json`, hooks, skills) | ✅     | Guard, format and stop hooks in `scripts/hooks`; skills in `.claude/skills` |
 | Per-PR preview environment with its own DB                     | ⚠️     | Vercel previews exist, no Neon branch per PR               |
 | End-to-end / browser tests                                     | ❌     | No Playwright                                              |
 | AI review and `@claude` on issues/PRs                          | ❌     |                                                            |
-| PR / issue templates, CODEOWNERS                               | ❌     |                                                            |
+| PR / issue templates, CODEOWNERS                               | ⚠️     | PR template; no CODEOWNERS                                 |
 | Supply-chain hardening (pinned actions, secret scanning)       | ⚠️     | Actions pinned to tags, not SHAs                           |
 | Formatter                                                      | ✅     | Oxfmt, checked in CI                                       |
 
@@ -150,7 +150,7 @@ Most of the 2026 speed-up comes from running several agents at once, not from on
 - **Neon branch per agent:** when a task needs real Postgres data, give each agent its own branch (instant copy-on-write). The Neon MCP can create and delete them.
 - **Cloud agents:** Claude Code on the web, Codex cloud, and Copilot coding agent run in their own sandboxes from an issue. They need a setup script: add `.github/workflows/copilot-setup-steps.yml` for Copilot (and the equivalent environment config for other cloud agents) that runs `pnpm install --frozen-lockfile`.
 - **Issue → PR loop:** write issues as small specs with acceptance criteria (Linear or GitHub), assign to an agent, review the PR. Templates in `.github/ISSUE_TEMPLATE/` that ask for "acceptance criteria" and "how to verify" improve agent output noticeably.
-- **Plans in repo:** keep doing `docs/superpowers/plans/`. Larger tasks: plan → human approves → agent executes.
+- **Plans in repo:** keep doing `docs/plans/`. Larger tasks: plan → human approves → agent executes.
 
 ---
 

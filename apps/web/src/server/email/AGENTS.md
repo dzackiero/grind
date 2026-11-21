@@ -22,6 +22,6 @@ Email sends real mail to real people, and retries happen unattended. Full behavi
 
 ## Verify
 
-- `pnpm vitest run src/server/email src/functions` runs isolated tests and never sends mail.
+- `pnpm --filter @grind/web exec vitest run src/server/email src/functions` runs isolated tests and never sends mail.
 - Never hit the cron endpoint without `?check=1` outside tests: it can send real emails to opted-in users.
-- `node --conditions=react-server --import=tsx scripts/email-check.mts` sends only to Resend's simulator, and only when a human asks for it.
+- From `apps/web`, `node --conditions=react-server --import=tsx scripts/email-check.mts` sends only to Resend's simulator, and only when a human asks for it.

@@ -23,6 +23,6 @@ The MCP server is how Claude coaches athletes. Real clients depend on its tool n
 
 ## Verify
 
-- `pnpm vitest run src/server/mcp src/server/plans` covers this area.
-- `pnpm mcp:smoke` runs the OAuth flow and every tool end to end against a running app (`pnpm dev`).
+- `pnpm --filter @grind/web exec vitest run src/server/mcp src/server/plans` covers this area.
+- `pnpm mcp:smoke` runs the OAuth flow and every tool end to end against a running app (`pnpm dev`, from the repo root).
 - When you add or change a tool, update the tool list in `docs/mcp-connector.md`.

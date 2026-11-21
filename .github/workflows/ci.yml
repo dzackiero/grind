@@ -25,6 +25,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck
+      - run: node scripts/check-agents-md.mjs
       # Catches build-only failures before Vercel does. Needs no env: the build passes without any secrets or DATABASE_URL.
       - uses: actions/cache@v6
         with:

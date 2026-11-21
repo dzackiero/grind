@@ -21,7 +21,11 @@
     "db:studio": "pnpm --filter @grind/web db:studio",
     "smoke": "pnpm --filter @grind/web smoke",
     "mcp:smoke": "pnpm --filter @grind/web mcp:smoke",
-    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm design:check"
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm design:check && node scripts/check-agents-md.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test:web": "pnpm --filter @grind/web test",
+    "test:api": "pnpm --filter @grind/api test",
+    "test:core": "pnpm --filter @grind/core test"
   },
   "devDependencies": {
     "@neon/config": "^1.9.5",
