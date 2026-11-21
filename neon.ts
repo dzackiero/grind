@@ -5,7 +5,7 @@ export default defineConfig({
   functions: {
     emailcron: {
       name: "Grind email scheduler",
-      source: "src/functions/email-cron.ts",
+      source: "apps/web/src/functions/email-cron.ts",
       // Omit unset keys so normal local config evaluation works and existing
       // deployed secrets are preserved. The deployment script requires both.
       env: {
